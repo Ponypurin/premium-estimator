@@ -788,20 +788,19 @@
   const ind = (cond) => (cond ? 1 : 0);
   const fmt = (n) => Math.round(n).toLocaleString("en-US");
 
-  // ---------- Model 2 Prediction Equation (Training-Set Estimates) ----------
+  // ---------- Model 2 Prediction Equation (Final 15-Term OLS Estimates) ----------
   function predict(s) {
     const A = s.age, W = s.weight, S = s.surgery, T = s.transplant;
     const w95 = ind(W >= 95), s2 = ind(S >= 2);
     const b2 = ind(A >= 30 && A <= 44), b3 = ind(A >= 45 && A <= 48), b4 = ind(A >= 49);
-    return 9123.37
-      + 118.50 * A - 123.68 * s.diabetes + 3155.42 * T
-      + 2252.73 * s.chronic + 53.29 * W + 1674.22 * s.cancer + 163.60 * S
-      - 649.78 * w95 - 792.31 * s2
-      + 5190.34 * b2 + 6003.80 * b3 + 8250.09 * b4
-      + 7541.27 * T * ind(A >= 30)
-      + 3774.78 * w95 * ind(A >= 45)
-      - 9200.20 * T * s2
-      + 97.08 * (A - 30) * b2 + 236.36 * (A - 45) * b3 - 95.83 * (A - 49) * b4;
+    return 9469.34
+      + 105.03 * A - 101.11 * s.diabetes + 3154.59 * T
+      + 2284.07 * s.chronic + 52.71 * W + 1682.97 * s.cancer + 164.97 * S
+      + 6061.89 * b2 + 6634.82 * b3 + 7913.00 * b4
+      - 625.23 * w95 - 933.73 * s2
+      + 7478.52 * T * ind(A >= 30)
+      + 3856.31 * w95 * ind(A >= 45)
+      - 8928.53 * T * s2;
   }
 
   // ---------- View & Stepper Management ----------
