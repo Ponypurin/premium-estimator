@@ -3,86 +3,239 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SecureLife Health Insurance | Premium Estimator</title>
+<title>SecureLife Health Insurance | Online Premium Estimator</title>
 <style>
   :root {
-    --navy: #0B2545;
-    --navy-2: #13315C;
-    --teal: #0E9F9A;
-    --teal-soft: #E6F6F5;
-    --gold: #C9A227;
-    --ink: #1F2937;
-    --muted: #6B7280;
-    --line: #E5E7EB;
-    --bg: #F5F7FA;
-    --warn-bg: #FFF7E6;
-    --warn: #B45309;
+    --navy: #0A2240;
+    --navy-mid: #13345E;
+    --navy-light: #1D4A7A;
+    --teal: #0D8A7E;
+    --teal-hover: #0A7369;
+    --teal-soft: #E9F5F4;
+    --gold: #C69B2B;
+    --ink: #1A2433;
+    --ink-soft: #4B5565;
+    --muted: #6E7B8B;
+    --line: #E2E8F0;
+    --bg: #F3F6FA;
+    --card: #FFFFFF;
+    --warn-bg: #FFF9EB;
+    --warn-border: #F5D793;
+    --warn-ink: #8A5300;
     --row: 40px;
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     color: var(--ink);
     background: var(--bg);
-    line-height: 1.5;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* ---------- Header ---------- */
-  header { background: #fff; border-bottom: 1px solid var(--line); }
+  /* ---------- Top Utility Strip ---------- */
+  .utility {
+    background: var(--navy);
+    color: #B8C7D9;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .utility-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 7px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .utility-right { display: flex; gap: 18px; }
+
+  /* ---------- Main Header ---------- */
+  header {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
   .nav {
-    max-width: 1100px; margin: 0 auto; padding: 14px 24px;
-    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 15px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); font-size: 18px; }
-  .brand-mark {
-    width: 34px; height: 34px; border-radius: 8px;
-    background: linear-gradient(135deg, var(--navy), var(--teal));
-    display: grid; place-items: center; color: #fff; font-size: 18px;
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--navy);
+    text-decoration: none;
   }
-  .nav-links { display: flex; gap: 24px; font-size: 14px; color: var(--muted); }
-  .nav-links span.active { color: var(--navy); font-weight: 600; border-bottom: 2px solid var(--teal); padding-bottom: 4px; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-name { font-weight: 700; font-size: 18px; letter-spacing: -0.2px; }
+  .brand-tag { font-size: 10.5px; font-weight: 600; letter-spacing: 1.1px; text-transform: uppercase; color: var(--teal); }
 
-  /* ---------- Hero ---------- */
+  .nav-links { display: flex; gap: 28px; font-size: 14px; color: var(--ink-soft); align-items: center; }
+  .nav-links span { cursor: default; }
+  .nav-links span.active {
+    color: var(--navy);
+    font-weight: 600;
+    position: relative;
+  }
+  .nav-links span.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -21px;
+    height: 2.5px;
+    background: var(--teal);
+  }
+
+  /* ---------- Hero Banner ---------- */
   .hero {
-    background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 60%, #1B4F72 100%);
-    color: #fff;
-    padding: 44px 24px 96px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 58%, var(--navy-light) 100%);
+    color: #FFFFFF;
+    padding: 46px 24px 104px;
+    position: relative;
+    overflow: hidden;
   }
-  .hero-inner { max-width: 1100px; margin: 0 auto; }
-  .hero h1 { font-size: 30px; font-weight: 700; margin-bottom: 8px; }
-  .hero p { color: #C8D6E5; font-size: 15px; max-width: 620px; }
-  .badges { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
-  .badge {
-    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
-    padding: 6px 12px; border-radius: 999px; font-size: 13px;
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -120px;
+    top: -120px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(13, 138, 126, 0.22) 0%, rgba(13, 138, 126, 0) 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #9EE0D9;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    margin-bottom: 10px;
+  }
+  .hero p {
+    color: #CBD7E6;
+    font-size: 15px;
+    max-width: 540px;
+    margin: 0 auto;
   }
 
-  /* ---------- Layout ---------- */
+  /* ---------- Main Centered Container ---------- */
   main {
-    max-width: 1100px; margin: -64px auto 40px; padding: 0 24px;
-    display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px;
+    max-width: 720px;
+    margin: -68px auto 36px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
   }
+
   .card {
-    background: #fff; border-radius: 14px;
-    box-shadow: 0 8px 30px rgba(11,37,69,0.08);
-    padding: 28px;
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px solid rgba(10, 34, 64, 0.06);
+    box-shadow: 0 14px 40px rgba(10, 34, 64, 0.09);
+    overflow: hidden;
   }
-  .card h2 { font-size: 18px; color: var(--navy); margin-bottom: 4px; }
-  .card .sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
 
-  .field { margin-bottom: 22px; }
-  .field > label, .field-title { display: block; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+  /* ---------- Step Indicator ---------- */
+  .stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 18px 28px;
+    background: #F9FBFD;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid #CBD5E1;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .step-item.active { color: var(--navy); font-weight: 600; }
+  .step-item.active .step-num {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  .step-item.done { color: var(--teal); font-weight: 600; }
+  .step-item.done .step-num {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #FFFFFF;
+  }
+  .step-line { width: 48px; height: 1.5px; background: #D7E0EA; }
+  .step-line.done { background: var(--teal); }
 
-  /* ---------- Apple-style wheel pickers ---------- */
-  .wheels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card-body { padding: 32px 34px 34px; }
+
+  .section-head { margin-bottom: 24px; }
+  .section-head h2 { font-size: 20px; color: var(--navy); font-weight: 700; margin-bottom: 4px; }
+  .section-head p { font-size: 13.5px; color: var(--muted); }
+
+  /* ---------- Form Elements ---------- */
+  .field { margin-bottom: 26px; }
+  .field-title {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  /* Apple-style wheel pickers */
+  .wheels { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .wheel-wrap { text-align: center; }
-  .wheel-title { font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+  .wheel-title {
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
   .wheel {
     position: relative;
     height: calc(var(--row) * 5);
     border: 1px solid var(--line);
     border-radius: 12px;
-    background: #FAFBFC;
+    background: #FAFCFE;
     overflow: hidden;
   }
   .wheel-list {
@@ -93,6 +246,8 @@
     scrollbar-width: none;
     list-style: none;
     outline: none;
+    position: relative;
+    z-index: 1;
   }
   .wheel-list::-webkit-scrollbar { display: none; }
   .wheel-list li {
@@ -100,193 +255,532 @@
     line-height: var(--row);
     scroll-snap-align: center;
     font-size: 17px;
-    color: #9CA3AF;
+    color: #9AA5B4;
     cursor: pointer;
-    transition: color .15s, font-size .15s;
+    transition: color 0.15s, font-size 0.15s;
   }
   .wheel-list li.sel { color: var(--navy); font-size: 22px; font-weight: 700; }
-  /* center highlight band */
   .wheel::before {
-    content: ""; position: absolute; left: 8px; right: 8px;
-    top: calc(var(--row) * 2); height: var(--row);
-    background: var(--teal-soft); border-radius: 8px; pointer-events: none;
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: calc(var(--row) * 2);
+    height: var(--row);
+    background: var(--teal-soft);
+    border: 1px solid rgba(13, 138, 126, 0.18);
+    border-radius: 8px;
+    pointer-events: none;
   }
-  /* top & bottom fade */
   .wheel::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(#FAFBFC 0%, rgba(250,251,252,0) 35%, rgba(250,251,252,0) 65%, #FAFBFC 100%);
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(#FAFCFE 0%, rgba(250, 252, 254, 0) 34%, rgba(250, 252, 254, 0) 66%, #FAFCFE 100%);
   }
-  .wheel-list { position: relative; z-index: 1; }
-  .unit { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .unit { font-size: 12.5px; color: var(--muted); margin-top: 7px; font-weight: 500; }
 
-  /* ---------- Segmented & toggles ---------- */
-  .seg { display: flex; gap: 8px; }
+  /* Segmented selector */
+  .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .seg button {
-    flex: 1; padding: 9px 0; border: 1px solid var(--line); background: #fff;
-    border-radius: 8px; font-size: 14px; cursor: pointer; color: var(--ink);
-    transition: all .15s;
+    padding: 11px 0;
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--ink);
+    transition: all 0.15s;
   }
-  .seg button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .seg button:hover { border-color: #B8C7D9; background: #F8FAFC; }
+  .seg button.on {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-color: var(--navy);
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(10, 34, 64, 0.18);
+  }
 
-  .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  /* Toggles */
+  .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .toggle {
-    display: flex; align-items: center; justify-content: space-between;
-    border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
-    cursor: pointer; font-size: 14px; user-select: none; transition: all .15s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 13px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    user-select: none;
+    transition: all 0.15s;
+    background: #FFFFFF;
   }
-  .toggle .hint { display: block; font-size: 12px; color: var(--muted); }
-  .toggle.on { border-color: var(--teal); background: var(--teal-soft); }
+  .toggle:hover { border-color: #B8C7D9; }
+  .toggle .hint { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  .toggle.on {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+  }
   .switch {
-    width: 36px; height: 20px; border-radius: 999px; background: #D1D5DB;
-    position: relative; flex-shrink: 0; transition: background .15s;
+    width: 38px;
+    height: 22px;
+    border-radius: 999px;
+    background: #CBD5E1;
+    position: relative;
+    flex-shrink: 0;
+    transition: background 0.15s;
   }
   .switch::after {
-    content: ""; position: absolute; top: 2px; left: 2px;
-    width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .15s;
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+    transition: left 0.15s;
   }
   .toggle.on .switch { background: var(--teal); }
-  .toggle.on .switch::after { left: 18px; }
+  .toggle.on .switch::after { left: 19px; }
 
-  /* ---------- Result ---------- */
-  .result { position: sticky; top: 20px; align-self: start; }
-  .estimate-box {
-    background: linear-gradient(135deg, var(--navy), var(--navy-2));
-    color: #fff; border-radius: 12px; padding: 32px 22px; text-align: center;
+  /* Primary & Secondary Buttons */
+  .btn-primary {
+    width: 100%;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 10px;
+    background: var(--teal);
+    color: #FFFFFF;
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 6px 18px rgba(13, 138, 126, 0.24);
+    transition: background 0.15s, transform 0.12s;
   }
-  .estimate-box .label { font-size: 14px; color: #C8D6E5; }
-  .estimate-box .amount { font-size: 42px; font-weight: 800; letter-spacing: 0.5px; margin: 10px 0 6px; }
-  .estimate-box .amount small { font-size: 16px; font-weight: 500; color: #C8D6E5; }
-  .estimate-box .amount small.approx { font-size: 18px; font-weight: 600; color: var(--gold); margin-right: 6px; }
-  .estimate-box .note { font-size: 13px; color: #C8D6E5; }
+  .btn-primary:hover { background: var(--teal-hover); }
+  .btn-primary:active { transform: translateY(1px); }
 
-  .perks { margin-top: 20px; display: grid; gap: 10px; font-size: 14px; color: var(--ink); }
-  .perks div { display: flex; gap: 10px; align-items: center; }
-  .perks span.dot {
-    width: 22px; height: 22px; border-radius: 50%; background: var(--teal-soft); color: var(--teal);
-    display: grid; place-items: center; font-size: 12px; font-weight: 700; flex-shrink: 0;
+  .btn-secondary {
+    width: 100%;
+    padding: 12px 18px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn-secondary:hover { background: #F8FAFC; border-color: #B8C7D9; }
+
+  .privacy-line {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+
+  /* ---------- Views & Loading State ---------- */
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.28s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .loading-wrap {
+    padding: 56px 20px;
+    text-align: center;
+  }
+  .spinner {
+    width: 38px;
+    height: 38px;
+    border: 3px solid var(--teal-soft);
+    border-top-color: var(--teal);
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    animation: spin 0.75s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-wrap p { color: var(--navy); font-weight: 600; font-size: 15px; }
+  .loading-wrap span { color: var(--muted); font-size: 13px; }
+
+  /* ---------- Result View ---------- */
+  .estimate-panel {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 36px 26px;
+    text-align: center;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .estimate-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3.5px;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+  }
+  .estimate-panel .label {
+    font-size: 12.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #B5C8DC;
+    font-weight: 600;
+  }
+  .estimate-panel .amount {
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin: 12px 0 8px;
+    line-height: 1.1;
+  }
+  .estimate-panel .amount small {
+    font-size: 17px;
+    font-weight: 500;
+    color: #CBD7E6;
+  }
+  .estimate-panel .amount small.approx {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-right: 6px;
+  }
+  .estimate-panel .note {
+    font-size: 13.5px;
+    color: #D2DFEC;
+  }
+
+  /* Summary pills */
+  .summary-box {
+    background: #F8FAFC;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+  .summary-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .summary-edit {
+    background: none;
+    border: none;
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .summary-edit:hover { text-decoration: underline; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    color: var(--ink);
   }
 
   .advisor {
-    display: none; margin-top: 16px; background: var(--warn-bg); color: var(--warn);
-    border: 1px solid #FCD9A3; border-radius: 10px; padding: 12px 14px; font-size: 13px;
+    display: none;
+    margin-bottom: 18px;
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    border: 1px solid var(--warn-border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 13.5px;
+    line-height: 1.5;
   }
   .advisor.show { display: block; }
-  .cta {
-    width: 100%; margin-top: 20px; padding: 13px; border: none; border-radius: 10px;
-    background: var(--teal); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;
+
+  .action-stack { display: grid; gap: 10px; margin-top: 8px; }
+
+  .disclaimer {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    line-height: 1.6;
   }
-  .cta:hover { background: #0B8A86; }
-  .disclaimer { font-size: 12px; color: var(--muted); margin-top: 14px; line-height: 1.6; }
 
-  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 10px 24px 32px; }
+  /* ---------- Trust Strip Below Card ---------- */
+  .trust-strip {
+    max-width: 720px;
+    margin: 22px auto 12px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .trust-item {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 14px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .trust-item strong { display: block; color: var(--navy); font-size: 13px; margin-bottom: 2px; }
 
-  @media (max-width: 860px) {
-    main { grid-template-columns: 1fr; }
-    .result { position: static; }
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 18px 24px 36px;
+  }
+
+  /* ---------- Modal ---------- */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 34, 64, 0.52);
+    display: none;
+    place-items: center;
+    z-index: 50;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: grid; }
+  .modal {
+    background: #FFFFFF;
+    border-radius: 14px;
+    max-width: 420px;
+    width: 100%;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(10, 34, 64, 0.25);
+    text-align: center;
+  }
+  .modal h3 { color: var(--navy); font-size: 18px; margin-bottom: 8px; }
+  .modal p { color: var(--ink-soft); font-size: 14px; margin-bottom: 20px; line-height: 1.6; }
+
+  @media (max-width: 640px) {
+    .utility { display: none; }
     .nav-links { display: none; }
+    .hero h1 { font-size: 25px; }
+    .card-body { padding: 24px 20px; }
+    .toggles { grid-template-columns: 1fr; }
+    .trust-strip { grid-template-columns: 1fr; }
+    .estimate-panel .amount { font-size: 38px; }
   }
 </style>
 </head>
 <body>
 
+<!-- Institutional utility strip -->
+<div class="utility">
+  <div class="utility-inner">
+    <span>Personal Health &amp; Protection</span>
+    <div class="utility-right">
+      <span>Online Premium Estimator</span>
+      <span>24/7 Member Support</span>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation -->
 <header>
   <div class="nav">
-    <div class="brand"><div class="brand-mark">✚</div>SecureLife Health Insurance</div>
+    <a class="brand" href="#" onclick="return false;">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="9" fill="#0A2240"/>
+        <path d="M18 6.5L27 10.2V17.4C27 23.1 23.1 27.6 18 29.5C12.9 27.6 9 23.1 9 17.4V10.2L18 6.5Z" fill="#0D8A7E" fill-opacity="0.25" stroke="#0D8A7E" stroke-width="1.6"/>
+        <path d="M18 12.8V22.2M13.3 17.5H22.7" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">SecureLife</span>
+        <span class="brand-tag">Health Insurance</span>
+      </div>
+    </a>
     <div class="nav-links">
-      <span>Plans</span><span class="active">Premium Estimator</span><span>Claims</span><span>Contact an Advisor</span>
+      <span>Health Plans</span>
+      <span class="active">Premium Estimator</span>
+      <span>Claims</span>
+      <span>Advisors</span>
     </div>
   </div>
 </header>
 
+<!-- Hero -->
 <section class="hero">
   <div class="hero-inner">
-    <h1>Estimate Your Annual Health Insurance Premium</h1>
-    <p>Answer a few simple questions and get an indicative estimate in moments, so you can plan your health coverage with confidence.</p>
-    <div class="badges">
-      <span class="badge">✓ Quick results</span>
-      <span class="badge">✓ Simple to use</span>
-      <span class="badge">✓ Your data is not stored</span>
-    </div>
+    <span class="hero-eyebrow">Preliminary Rate Check</span>
+    <h1>Estimate Your Annual Medical Premium</h1>
+    <p>Share a few basic details to view a preliminary annual estimate in moments, helping you plan your coverage with clarity.</p>
   </div>
 </section>
 
+<!-- Main Card -->
 <main>
-  <!-- ========== Input form ========== -->
-  <section class="card">
-    <h2>About You</h2>
-    <p class="sub">Scroll or tap to choose your answers. Your estimate updates automatically.</p>
-
-    <div class="field">
-      <div class="wheels">
-        <div class="wheel-wrap">
-          <div class="wheel-title">Age</div>
-          <div class="wheel"><ul class="wheel-list" id="ageWheel" tabindex="0"></ul></div>
-          <div class="unit">years</div>
-        </div>
-        <div class="wheel-wrap">
-          <div class="wheel-title">Weight</div>
-          <div class="wheel"><ul class="wheel-list" id="weightWheel" tabindex="0"></ul></div>
-          <div class="unit">kg</div>
-        </div>
+  <div class="card">
+    <!-- Stepper -->
+    <div class="stepper">
+      <div class="step-item active" id="step1Ind">
+        <span class="step-num">1</span>
+        <span>Your Details</span>
+      </div>
+      <div class="step-line" id="stepLine"></div>
+      <div class="step-item" id="step2Ind">
+        <span class="step-num">2</span>
+        <span>Your Estimate</span>
       </div>
     </div>
 
-    <div class="field">
-      <span class="field-title">Number of major surgeries</span>
-      <div class="seg" id="surgery">
-        <button data-v="0" class="on">None</button>
-        <button data-v="1">1</button>
-        <button data-v="2">2</button>
-        <button data-v="3">3 or more</button>
+    <div class="card-body">
+      <!-- STEP 1: Input Form -->
+      <div class="view active" id="formView">
+        <div class="section-head">
+          <h2>Tell us a little about yourself</h2>
+          <p>Scroll or tap to select your information, then click below to view your estimate.</p>
+        </div>
+
+        <div class="field">
+          <div class="wheels">
+            <div class="wheel-wrap">
+              <div class="wheel-title">Age</div>
+              <div class="wheel"><ul class="wheel-list" id="ageWheel" tabindex="0" aria-label="Age"></ul></div>
+              <div class="unit">Years</div>
+            </div>
+            <div class="wheel-wrap">
+              <div class="wheel-title">Weight</div>
+              <div class="wheel"><ul class="wheel-list" id="weightWheel" tabindex="0" aria-label="Weight"></ul></div>
+              <div class="unit">Kilograms (kg)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-title">Number of major surgeries</span>
+          <div class="seg" id="surgery">
+            <button type="button" data-v="0" class="on">None</button>
+            <button type="button" data-v="1">1</button>
+            <button type="button" data-v="2">2</button>
+            <button type="button" data-v="3">3+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-title">Health history (select any that apply)</span>
+          <div class="toggles">
+            <div class="toggle" data-key="chronic">
+              <div>Chronic disease<span class="hint">e.g. asthma or ongoing conditions</span></div>
+              <div class="switch"></div>
+            </div>
+            <div class="toggle" data-key="diabetes">
+              <div>Diabetes<span class="hint">Abnormal blood sugar levels</span></div>
+              <div class="switch"></div>
+            </div>
+            <div class="toggle" data-key="transplant">
+              <div>Organ transplant<span class="hint">Any major organ transplant</span></div>
+              <div class="switch"></div>
+            </div>
+            <div class="toggle" data-key="cancer">
+              <div>Family cancer history<span class="hint">Blood relative with cancer</span></div>
+              <div class="switch"></div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" id="calcBtn">
+          Get My Estimate <span>&rarr;</span>
+        </button>
+        <p class="privacy-line">Your details are used solely for this estimate and are never stored.</p>
+      </div>
+
+      <!-- INTERMEDIATE: Brief Calculating Transition -->
+      <div class="view" id="loadingView">
+        <div class="loading-wrap">
+          <div class="spinner"></div>
+          <p>Preparing your estimate...</p>
+          <span>Reviewing your profile details</span>
+        </div>
+      </div>
+
+      <!-- STEP 2: Estimate Result -->
+      <div class="view" id="resultView">
+        <div class="estimate-panel">
+          <div class="label">Estimated Annual Premium</div>
+          <div class="amount" id="amount">&mdash;</div>
+          <div class="note">Preliminary figure &mdash; actual rate may vary</div>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-head">
+            <span>Profile Summary</span>
+            <button type="button" class="summary-edit" id="editLink">Edit details</button>
+          </div>
+          <div class="chips" id="summaryChips"></div>
+        </div>
+
+        <div class="advisor" id="advisor">
+          <strong>Personalized underwriting recommended:</strong> Actual premiums for profiles with similar characteristics can vary noticeably. Speak with a SecureLife advisor for a tailored official quote.
+        </div>
+
+        <div class="action-stack">
+          <button type="button" class="btn-primary" id="ctaBtn">Speak with an Advisor for an Official Quote</button>
+          <button type="button" class="btn-secondary" id="backBtn">&larr; Adjust My Details</button>
+        </div>
+
+        <p class="disclaimer">
+          This figure is a preliminary estimate based on historical policyholder data and does not constitute a formal or binding quote. Actual premiums depend on your chosen coverage plan, benefit limits, occupation, and formal underwriting. Information entered on this page is not stored.
+        </p>
       </div>
     </div>
-
-    <div class="field">
-      <span class="field-title">Health history (select all that apply)</span>
-      <div class="toggles">
-        <div class="toggle" data-key="chronic">
-          <div>Chronic disease<span class="hint">e.g. asthma or other long-term conditions</span></div><div class="switch"></div>
-        </div>
-        <div class="toggle" data-key="diabetes">
-          <div>Diabetes<span class="hint">Abnormal blood sugar levels</span></div><div class="switch"></div>
-        </div>
-        <div class="toggle" data-key="transplant">
-          <div>Organ transplant<span class="hint">Any major organ transplant</span></div><div class="switch"></div>
-        </div>
-        <div class="toggle" data-key="cancer">
-          <div>Family history of cancer<span class="hint">A blood relative has had cancer</span></div><div class="switch"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== Result ========== -->
-  <aside class="card result">
-    <div class="estimate-box">
-      <div class="label">Estimated Annual Premium</div>
-      <div class="amount" id="amount">—</div>
-      <div class="note">Preliminary figure — actual rate may vary</div>
-    </div>
-
-    <div class="perks">
-      <div><span class="dot">✓</span>Based on historical policyholder data</div>
-      <div><span class="dot">✓</span>Our advisors can tailor a plan for you</div>
-    </div>
-
-    <div class="advisor" id="advisor">
-      ⚠️ Your profile may need a closer look, and your actual premium could differ noticeably from this estimate. We recommend speaking with an underwriting advisor for a more accurate assessment.
-    </div>
-
-    <button class="cta" id="cta">Book an Advisor for a Formal Quote</button>
-
-    <p class="disclaimer">
-      This is a preliminary estimate only and does not constitute a formal quote. Your actual premium will depend on the plan and coverage you choose, your occupation, and the outcome of formal underwriting.
-      Information entered on this page is used only to calculate your estimate.
-    </p>
-  </aside>
+  </div>
 </main>
 
-<footer>© 2026 SecureLife Insurance (ISOM 5610 course project prototype)</footer>
+<!-- Institutional Trust Strip -->
+<section class="trust-strip" aria-label="Highlights">
+  <div class="trust-item">
+    <strong>Quick &amp; Effortless</strong>
+    View a preliminary figure in moments
+  </div>
+  <div class="trust-item">
+    <strong>Private by Design</strong>
+    No personal details are saved
+  </div>
+  <div class="trust-item">
+    <strong>Guided Support</strong>
+    Licensed advisors ready to tailor plans
+  </div>
+</section>
+
+<footer>&copy; 2026 SecureLife Health Insurance &middot; ISOM 5610 Course Project Prototype</footer>
+
+<!-- Advisor Modal -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <h3>Advisor Consultation</h3>
+    <p>In a live deployment, this step would connect you with a licensed SecureLife health insurance advisor to review plan options and provide a formal quote.</p>
+    <button type="button" class="btn-primary" id="closeModal">Return to Estimate</button>
+  </div>
+</div>
 
 <script>
   // ---------- State ----------
@@ -310,20 +804,63 @@
       + 97.08 * (A - 30) * b2 + 236.36 * (A - 45) * b3 - 95.83 * (A - 49) * b4;
   }
 
-  // ---------- Render Result ----------
-  function render() {
+  // ---------- View & Stepper Management ----------
+  const formView = document.getElementById("formView");
+  const loadingView = document.getElementById("loadingView");
+  const resultView = document.getElementById("resultView");
+  const step1Ind = document.getElementById("step1Ind");
+  const step2Ind = document.getElementById("step2Ind");
+  const stepLine = document.getElementById("stepLine");
+
+  function setStep(step) {
+    formView.classList.toggle("active", step === "form");
+    loadingView.classList.toggle("active", step === "loading");
+    resultView.classList.toggle("active", step === "result");
+
+    if (step === "form") {
+      step1Ind.className = "step-item active";
+      step2Ind.className = "step-item";
+      stepLine.className = "step-line";
+    } else if (step === "result") {
+      step1Ind.className = "step-item done";
+      step2Ind.className = "step-item active";
+      stepLine.className = "step-line done";
+    }
+  }
+
+  function renderResult() {
     const raw = predict(state);
-    // Historical premiums are in 1,000-unit tiers (15,000-40,000): round and clamp
+    // Round to nearest 1,000 and clamp within historical range (15,000 - 40,000)
     const est = Math.min(40000, Math.max(15000, Math.round(raw / 1000) * 1000));
     document.getElementById("amount").innerHTML =
       '<small class="approx">Approx.</small>' + fmt(est) + " <small>/ year</small>";
 
-    // High-variance profile alert: organ transplant or age >= 45 with weight >= 95 kg
+    // Build profile summary chips
+    const surgLabel = state.surgery === 0 ? "No major surgeries" : (state.surgery === 3 ? "3+ surgeries" : state.surgery + (state.surgery === 1 ? " surgery" : " surgeries"));
+    const chips = [
+      "Age " + state.age,
+      state.weight + " kg",
+      surgLabel
+    ];
+    if (state.chronic) chips.push("Chronic disease");
+    if (state.diabetes) chips.push("Diabetes");
+    if (state.transplant) chips.push("Organ transplant");
+    if (state.cancer) chips.push("Family cancer history");
+    if (!state.chronic && !state.diabetes && !state.transplant && !state.cancer) {
+      chips.push("No listed conditions");
+    }
+
+    document.getElementById("summaryChips").innerHTML = chips
+      .map((text) => '<span class="chip">' + text + "</span>")
+      .join("");
+
+    // High-variance profile notice
     const highVar = state.transplant === 1 || (state.age >= 45 && state.weight >= 95);
     document.getElementById("advisor").classList.toggle("show", highVar);
   }
 
   // ---------- Apple-style Wheel Picker ----------
+  const wheelSync = [];
   function makeWheel(el, min, max, initial, onChange) {
     const ROW = 40;
     for (let v = min; v <= max; v++) {
@@ -356,7 +893,6 @@
     items.forEach((li, i) => li.addEventListener("click", () => {
       el.scrollTo({ top: i * ROW, behavior: "smooth" });
     }));
-    // Keyboard up/down arrow support
     el.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
@@ -365,34 +901,58 @@
       }
     });
 
-    el.scrollTop = (initial - min) * ROW;
-    select(initial - min);
+    function syncPosition(val) {
+      el.scrollTop = (val - min) * ROW;
+      select(val - min);
+    }
+    syncPosition(initial);
+    wheelSync.push(() => { el.scrollTop = current * ROW; });
   }
 
-  makeWheel(document.getElementById("ageWheel"), 18, 66, state.age, (v) => { state.age = v; render(); });
-  makeWheel(document.getElementById("weightWheel"), 40, 150, state.weight, (v) => { state.weight = v; render(); });
+  makeWheel(document.getElementById("ageWheel"), 18, 66, state.age, (v) => { state.age = v; });
+  makeWheel(document.getElementById("weightWheel"), 40, 150, state.weight, (v) => { state.weight = v; });
 
-  // ---------- Other Interactions ----------
-  document.querySelectorAll("#surgery button").forEach(btn => {
+  // ---------- Form Controls ----------
+  document.querySelectorAll("#surgery button").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll("#surgery button").forEach(b => b.classList.remove("on"));
+      document.querySelectorAll("#surgery button").forEach((b) => b.classList.remove("on"));
       btn.classList.add("on");
       state.surgery = +btn.dataset.v;
-      render();
     });
   });
-  document.querySelectorAll(".toggle").forEach(t => {
+
+  document.querySelectorAll(".toggle").forEach((t) => {
     t.addEventListener("click", () => {
       t.classList.toggle("on");
       state[t.dataset.key] = t.classList.contains("on") ? 1 : 0;
-      render();
     });
   });
-  document.getElementById("cta").addEventListener("click", () => {
-    alert("Prototype demo: this button would open the advisor booking page.");
+
+  // Calculate button -> smooth transition -> Result View
+  document.getElementById("calcBtn").addEventListener("click", () => {
+    setStep("loading");
+    setTimeout(() => {
+      renderResult();
+      setStep("result");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 420);
   });
 
-  render();
+  // Back to edit form (re-sync wheel scroll positions after unhiding)
+  function goBackToForm() {
+    setStep("form");
+    requestAnimationFrame(() => wheelSync.forEach((fn) => fn()));
+  }
+  document.getElementById("backBtn").addEventListener("click", goBackToForm);
+  document.getElementById("editLink").addEventListener("click", goBackToForm);
+
+  // Advisor consultation modal
+  const modal = document.getElementById("modal");
+  document.getElementById("ctaBtn").addEventListener("click", () => modal.classList.add("open"));
+  document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.classList.remove("open");
+  });
 </script>
 </body>
 </html>
